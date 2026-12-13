@@ -456,3 +456,6 @@ dialog.lightbox .lb-leaf img { background: transparent; }
   .f-front b, .f-info b { font-size: 1.6rem; }
   .sec-head h2, .section h2.disp { overflow-wrap: anywhere; }
 }
+
+/* Kontak tanpa form: satu kolom */
+section.contact .contact-grid { grid-template-columns: 1fr !important; }

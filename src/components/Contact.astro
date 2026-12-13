@@ -1,9 +1,8 @@
 ---
-// Kontak: form yang langsung terkirim ke DM Instagram atau email (tanpa backend, tanpa daftar apa pun).
+// Kontak: form yang langsung terkirim lewat email (tanpa backend, tanpa daftar apa pun).
 import { profile } from '../data/site.js';
 import Footer from './Footer.astro';
 const year = new Date().getFullYear();
-const ig = (profile.socials.find((x) => x.label === 'Instagram')?.url || '').replace(/\/+$/, '').split('/').pop();
 ---
 
 <section class="contact" id="kontak">
@@ -21,19 +20,6 @@ const ig = (profile.socials.find((x) => x.label === 'Instagram')?.url || '').rep
         <a class="btn sec" href={profile.cv} target="_blank" rel="noopener">CV ↗</a>
       </div>
     </div>
-
-    <form class="cform glass" id="contactForm" data-ig={ig} data-email={profile.email} data-tilt data-reveal novalidate>
-      <h3 class="disp">Kirim pesan</h3>
-      <label>Nama<input name="nama" type="text" placeholder="Nama kamu" autocomplete="name" /></label>
-      <label>Pesan<textarea name="pesan" rows="4" placeholder="Halo Ocha, aku mau ngobrol soal…"></textarea></label>
-      <p class="cform-err" id="formErr" hidden>Isi nama dan pesan dulu ya.</p>
-      <p class="cform-ok" id="formOk" hidden>Pesanmu sudah disalin. Tinggal tempel (paste) di DM Instagram ya.</p>
-      <p class="cform-ok" id="formOk" hidden>Pesanmu sudah disalin. Tinggal tempel (paste) di DM Instagram ya.</p>
-      <div class="cform-btns">
-        <button class="btn pri" type="submit" data-via="ig">Kirim via DM Instagram ↗</button>
-        <button class="btn sec" type="submit" data-via="email">Kirim via Email</button>
-      </div>
-    </form>
   </div>
 </section>
 <Footer />

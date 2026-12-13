@@ -226,26 +226,19 @@ function initBoard() {
   });
 }
 
-/* ---------- 7. Form kontak → DM Instagram atau email (tanpa backend) ---------- */
+/* ---------- 7. Form kontak → email (tanpa backend) ---------- */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
   const err = document.getElementById('formErr');
-  let via = 'ig'; const ok = document.getElementById('formOk');
-  form.querySelectorAll('[data-via]').forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
-  form.addEventListener('input', () => { err.hidden = true; if (ok) ok.hidden = true; });
+  form.addEventListener('input', () => { err.hidden = true; });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const nama = form.nama.value.trim();
     const pesan = form.pesan.value.trim();
     if (!nama || !pesan) { err.hidden = false; return; }
     const text = `Halo Ocha, aku ${nama}.\n\n${pesan}`;
-    if (via === 'ig') {
-      window.open(`https://ig.me/m/${form.dataset.ig}`, '_blank', 'noopener');
-      try { navigator.clipboard.writeText(text).then(() => { if (ok) ok.hidden = false; }); } catch (x) {}
-    } else {
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Pesan dari portofolio · ' + nama)}&body=${encodeURIComponent(text)}`;
-    }
+    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Pesan dari portofolio · ' + nama)}&body=${encodeURIComponent(text)}`;
   });
 }
 

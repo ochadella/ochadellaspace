@@ -38,7 +38,7 @@ export const profile = {
   aboutLogical:
     'An Informatics Engineering student with an interest in visual design, multimedia, and web development. Always curious about how creativity and technology can work together.',
   email: 'ochadella66@gmail.com',
-  cv: 'https://drive.google.com/file/d/1rg4ceAueS6NksU__Bkgl25oefaSwe_Mv/view?usp=sharing',
+  cv: 'https://drive.google.com/file/d/1eXd73H2EwNIA8WyHKi2pKBubsw4W9HJX/view?usp=sharing',
   socials: [
     { label: 'Instagram', url: 'https://instagram.com/chdelf' },
     { label: 'LinkedIn', url: 'https://linkedin.com/in/ochadella' },
