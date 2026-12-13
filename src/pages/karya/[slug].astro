@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Folders from '../../components/Folders.astro';
+import Footer from '../../components/Footer.astro';
 import { categories, itemsOf, cld, profile, deckPage, deckPdf } from '../../data/site.js';
 
 export function getStaticPaths() {
@@ -116,11 +117,8 @@ const year = new Date().getFullYear();
 
     <Folders current={slug} title={false} />
 
-    <footer class="wrap foot">
-      <span>© {year} {profile.name}</span>
-      <a href="/#kontak">Ajak kerja sama ↗</a>
-    </footer>
   </main>
+  <Footer />
 
   <dialog class="lightbox" id="lightbox">
     <img id="lbImg" alt="" />

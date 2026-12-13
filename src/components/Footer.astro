@@ -1,0 +1,43 @@
+---
+// Footer: dipakai di halaman utama dan semua halaman kategori karya.
+import { profile, categories } from '../data/site.js';
+const year = new Date().getFullYear();
+const menu = [
+  { label: 'Home', href: '/#home' },
+  { label: 'Tentang', href: '/#tentang' },
+  { label: 'Perjalanan', href: '/#perjalanan' },
+  { label: 'Karya', href: '/#karya' },
+  { label: 'Kontak', href: '/#kontak' },
+];
+---
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <a href="/#home" class="sf-logo disp">{profile.short}<b>.</b></a>
+        <p class="sf-tag"><span class="serif grad">{profile.tagline}</span></p>
+        <p class="sf-role">{profile.roles.join(' · ')}</p>
+        <a class="sf-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      </div>
+      <nav class="sf-col" aria-label="Menu footer">
+        <b>Menu</b>
+        {menu.map((m) => <a href={m.href}>{m.label}</a>)}
+      </nav>
+      <nav class="sf-col" aria-label="Kategori karya">
+        <b>Karya</b>
+        {categories.map((c) => <a href={`/karya/${c.slug}`}>{c.label}</a>)}
+      </nav>
+      <nav class="sf-col" aria-label="Terhubung">
+        <b>Terhubung</b>
+        {profile.socials.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a>)}
+        <a href={profile.cv} target="_blank" rel="noopener">CV ↗</a>
+      </nav>
+    </div>
+    <div class="sf-bottom">
+      <span>© {year} {profile.name}. Dirancang dan dibangun sendiri.</span>
+      <a href="#" class="sf-up">Kembali ke atas ↑</a>
+    </div>
+  </div>
+  <div class="sf-word disp" aria-hidden="true">{profile.short}.</div>
+</footer>

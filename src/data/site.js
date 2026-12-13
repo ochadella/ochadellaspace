@@ -38,8 +38,6 @@ export const profile = {
   aboutLogical:
     'An Informatics Engineering student with an interest in visual design, multimedia, and web development. Always curious about how creativity and technology can work together.',
   email: 'ochadella66@gmail.com',
-  phone: '+62 821 4206 3367',
-  whatsapp: 'https://wa.me/6282142063367',
   cv: 'https://drive.google.com/file/d/1rg4ceAueS6NksU__Bkgl25oefaSwe_Mv/view?usp=sharing',
   socials: [
     { label: 'Instagram', url: 'https://instagram.com/chdelf' },
