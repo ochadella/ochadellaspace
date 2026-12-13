@@ -1,0 +1,27 @@
+---
+// Tampilan "Tentang aku" untuk MODE TERANG: poster nama besar.
+import Burst from './Burst.astro';
+import { profile } from '../data/site.js';
+const first = profile.name.split(' ')[0].toUpperCase();
+const last = profile.name.split(' ').slice(1).join(' ').toUpperCase();
+---
+
+<section class="about only-light">
+  <div class="orb" style="width: 50vw; height: 50vw; background: var(--p); opacity: 0.3; left: 25vw; top: 25%"></div>
+  <div class="wrap about-inner">
+    <div class="label lbl">Tentang aku</div>
+    <div class="poster-a disp grad">{first}</div>
+    <div class="poster-b disp">{last}</div>
+    <div class="about-card c1 glass" data-reveal>
+      <b>Creative mind.</b>
+      {profile.aboutCreative}
+    </div>
+    <div class="about-card c2 glass" data-reveal style="--d: 0.15s">
+      <b>Logical mind.</b>
+      {profile.aboutLogical}
+    </div>
+    <span class="quote q1 serif">"from idea to impact"</span>
+    <span class="quote q2 serif">"design it, then build it"</span>
+    <Burst />
+  </div>
+</section>

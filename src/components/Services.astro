@@ -1,0 +1,49 @@
+---
+import { services, stats, toolbox, toolCount } from '../data/site.js';
+const chip = (k) => toolbox[k];
+---
+
+<section class="section" id="layanan">
+  <div class="gridbg"></div>
+  <div class="wrap" style="position: relative">
+    <div class="sec-head" data-reveal>
+      <div class="label">Yang aku kerjakan</div>
+      <h2 class="disp">Design it, <span class="serif grad">then build it.</span></h2>
+      <p>Menggabungkan kreativitas visual dan teknologi untuk menciptakan karya digital yang menarik dan fungsional.</p>
+    </div>
+    <div class="svc-grid">
+      {services.map((s, i) => (
+        <article class="svc glass" data-tilt data-reveal style={`--d:${(i % 3) * 0.1}s`}>
+          <span class="no">{s.no}</span>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+          <div class="chips">
+            {s.tags.map(chip).map((t) => (
+              <span class="tchip">{t.icon && <img src={t.icon} data-fb={t.fb} alt="" width="16" height="16" loading="lazy" />}{t.name}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="toolbox glass" data-reveal>
+      <div class="tb-head"><b>Toolbox</b><span>{toolCount} tools &amp; bahasa yang aku pakai</span></div>
+      <div class="chips">
+        {Object.values(toolbox).map((t) => (
+          <span class="tchip">{t.icon && <img src={t.icon} data-fb={t.fb} alt="" width="16" height="16" loading="lazy" />}{t.name}</span>
+        ))}
+      </div>
+    </div>
+    <div class="stats">
+      {stats.map((s, i) => (
+        <div class="stat glass" data-tilt data-reveal style={`--d:${i * 0.1}s`}>
+          <b class="grad">{s.value}</b>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script is:inline>
+  // Logo cadangan: kalau logo utama gagal dimuat, pakai ikon resmi situsnya; kalau masih gagal, sembunyikan.
+  document.addEventListener('error', (e) => { const i = e.target; if (!(i instanceof HTMLImageElement) || !('fb' in i.dataset)) return; if (i.dataset.fb) { i.src = i.dataset.fb; i.dataset.fb = ''; } else i.remove(); }, true);
+</script>

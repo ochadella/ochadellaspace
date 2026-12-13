@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import '../styles/effects.css';
+import { profile } from '../data/site.js';
+const title = `${profile.name} · ${profile.roles.join(', ')}`;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={profile.intro} />
+    <meta name="theme-color" content="#0a0620" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fffbf0" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700;800&family=Inter:wght@800&display=swap"
+    />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <title>{title}</title>
+    <script is:inline>
+      // Pasang tema sebelum halaman tampil, supaya tidak "berkedip".
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="is-loading">
+    <slot />
+    <div class="grain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/intro.js';
+      import '../scripts/main.js';
+      import '../scripts/effects.js';
+      import '../scripts/koi3d.js';
+    </script>
+  </body>
+</html>

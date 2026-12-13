@@ -1,0 +1,43 @@
+---
+// Timeline Pendidikan, Prestasi & Pengalaman. Isinya diatur di src/data/journey.js
+import { education, achievements, experience } from '../data/journey.js';
+const cols = [
+  [{ title: 'Pengalaman', items: experience }],
+  [
+    { title: 'Pendidikan', items: education },
+    { title: 'Prestasi', items: achievements },
+  ],
+];
+---
+
+<section class="section journey" id="perjalanan">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="label">Perjalanan</div>
+      <h2 class="disp">Step by step, <span class="serif grad">frame by frame.</span></h2>
+    </div>
+    <div class="jgrid">
+      {cols.map((groups) => (
+        <div class="jcol">
+          {groups.map((g) => (
+            <div class="jgroup">
+              <h3 class="jtitle" data-reveal>{g.title}</h3>
+              <ol class="tl" data-timeline>
+                {g.items.map((e, i) => (
+                  <li class="tl-row" data-reveal style={`--d:${i * 0.12}s`}>
+                    <span class="tl-no">{i + 1}</span>
+                    <div class="tl-item glass" data-tilt>
+                      <div class="tl-top"><b>{e.title}</b><span>{e.year}</span></div>
+                      <div class="tl-place">{e.place}</div>
+                      {e.note && <p>{e.note}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

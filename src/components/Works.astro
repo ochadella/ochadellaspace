@@ -1,0 +1,63 @@
+---
+// Halaman utama: SEMUA karya digabung jadi 2 baris yang bergerak terus (desain, video, web, UI/UX, foto).
+import { graphics, photos, videos, uiux, webs, cld } from '../data/site.js';
+
+// Campur semua karya bergantian supaya tiap baris berisi berbagai jenis.
+const pool = [
+  ...graphics.map((d) => ({ ...d, type: 'Desain', zoom: true })),
+  ...videos.map((d) => ({ ...d, cat: 'Video', type: 'Video' })),
+  ...[...webs, ...uiux].filter((d) => d.file).map((d) => ({ ...d, cat: 'Web & UI/UX', type: 'Web' })),
+  ...photos.map((d) => ({ ...d, type: 'Foto', zoom: true })),
+];
+const mixed = [];
+const groups = ['Desain', 'Video', 'Web', 'Foto'].map((t) => pool.filter((d) => d.type === t));
+for (let i = 0; mixed.length < pool.length; i++) groups.forEach((g) => g[i] && mixed.push(g[i]));
+const half = Math.ceil(mixed.length / 2);
+const rowA = [...mixed.slice(0, half), ...mixed.slice(0, half)];
+const rowB = [...mixed.slice(half), ...mixed.slice(half)];
+---
+
+<section class="section works" id="karya">
+  <div class="orb" style="width: 50vw; height: 30vw; background: var(--p); opacity: 0.2; left: 25vw; top: 30%"></div>
+  <div class="wrap" style="position: relative">
+    <div class="sec-head" data-reveal>
+      <div class="label">Semua karya</div>
+      <h2 class="disp">Endless <span class="serif grad">creativity.</span></h2>
+      <p>Desain, video, website, UI/UX, dan foto dalam satu tempat. Klik untuk melihat lebih dekat.</p>
+    </div>
+  </div>
+
+  <div class="rows">
+    {[rowA, rowB].map((row, r) => (
+      <div class={r === 1 ? 'row rev' : 'row'} style={`--dur:${r === 1 ? 90 : 80}s`}>
+        <div class="track">
+          {row.map((d) =>
+            d.zoom ? (
+              <button class="wcard" type="button" data-full={cld(d.file, 1400)} data-title={d.title} data-link={d.link || ''}>
+                <img src={cld(d.file, 480)} alt={d.title} decoding="async" />
+                <span class="wtag">{d.type}</span>
+                <span class="cap">{d.title}<small>{d.cat}</small></span>
+              </button>
+            ) : (
+              <a class="wcard" href={d.link} target="_blank" rel="noopener">
+                <img src={cld(d.file, 480)} alt={d.title} decoding="async" />
+                <span class="wtag">{d.type}</span>
+                {d.type === 'Video' && <span class="play">▶</span>}
+                <span class="cap">{d.title}<small>{d.cat} ↗</small></span>
+              </a>
+            )
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="hint">Arahkan kursor untuk berhenti · buka folder di bawah untuk melihat per kategori</p>
+</section>
+
+<dialog class="lightbox" id="lightbox">
+  <img id="lbImg" alt="" />
+  <div class="lb-bar">
+    <div><b id="lbTitle"></b> <a id="lbLink" href="#" target="_blank" rel="noopener" hidden>Instagram ↗</a></div>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Tutup">✕</button>
+  </div>
+</dialog>

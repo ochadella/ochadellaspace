@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from '../components/Loader.astro';
+import Intro from '../components/Intro.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import AboutLight from '../components/AboutLight.astro';
+import AboutDark from '../components/AboutDark.astro';
+import Services from '../components/Services.astro';
+import Journey from '../components/Journey.astro';
+import Folders from '../components/Folders.astro';
+import BigWord from '../components/BigWord.astro';
+import Works from '../components/Works.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Base>
+  <Loader />
+  <Intro />
+  <Nav />
+  <main>
+    <Hero />
+    <div id="tentang">
+      <AboutLight />
+      <AboutDark />
+    </div>
+    <Services />
+    <Journey />
+    <BigWord />
+    <Works />
+    <Folders />
+    <Contact />
+  </main>
+</Base>

@@ -1,0 +1,14 @@
+---
+// Foto + efek "cat" kursor (berubah jadi jas almamater) + logo tools yang keluar dari BELAKANG badan.
+import { profile, tools, burst } from '../data/site.js';
+const items = burst.map((b, i) => ({ ...b, ...tools.find((t) => t.label === b.tool), i }));
+---
+
+<div class="photo-box burst" data-burst>
+  {items.map((t) => (
+    <div class="tile logo" title={t.name} style={`--tb:${t.bg};--x:${t.x}%;--y:${t.y}%;--r:${t.r}deg;--ry:${t.ry}deg;--z:${t.z}px;--i:${t.i}`}><span><img src={t.icon} data-fb={t.fb} alt={t.name} loading="lazy" /></span></div>
+  ))}
+  <img class="me" src={profile.photo} alt={`Foto ${profile.name}`} width="1000" height="1020" crossorigin="anonymous" loading="lazy" />
+  <canvas class="paint" aria-hidden="true"></canvas>
+  <img class="reveal-src" src={profile.photoReveal} alt="" crossorigin="anonymous" hidden data-crop={profile.revealCropTop} />
+</div>

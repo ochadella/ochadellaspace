@@ -1,0 +1,40 @@
+---
+// Folder 3D: karya paling atas di data = paling baru = kertas paling depan.
+// Kertas: gambar karya → preview mini website (kalau ada link live) → judul saja.
+// current = slug kategori yang sedang dibuka (dipakai di halaman /karya/...)
+import { categories, itemsOf, thumbsOf, cld } from '../data/site.js';
+const { current = '', title = true } = Astro.props;
+---
+
+<section class="section folders-sec" id="folder">
+  <div class="wrap">
+    {title && (
+      <div class="sec-head" data-reveal>
+        <div class="label">Jelajahi per kategori</div>
+        <h2 class="disp">Buka <span class="serif grad">foldernya.</span></h2>
+      </div>
+    )}
+    <div class="folders">
+      {categories.map((c, i) => (
+        <a class={c.slug === current ? 'folder on' : 'folder'} href={`/karya/${c.slug}`} data-reveal style={`--d:${i * 0.08}s`}>
+          <span class="f-back"></span>
+          <span class="f-papers">
+            {thumbsOf(c.slug).map((t, k) => (
+              t.file
+                ? <img src={cld(t.file, 300)} alt="" loading="lazy" style={`--k:${k};z-index:${3 - k}`} />
+                : t.live
+                  ? <span class="f-ph f-live" style={`--k:${k};z-index:${3 - k}`}><iframe src={t.live} title={t.title} loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>
+                  : <span class="f-ph" style={`--k:${k};z-index:${3 - k}`}>{t.title}</span>
+            ))}
+          </span>
+          <span class="f-front">
+            <span class="f-info">
+              <b class="f-count">{itemsOf(c.slug).length}</b>
+              <span class="f-name">{c.label}</span>
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

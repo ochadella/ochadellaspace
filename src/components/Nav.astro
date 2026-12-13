@@ -1,0 +1,51 @@
+---
+import { profile } from '../data/site.js';
+// active = menu yang menyala dari awal (dipakai di halaman kategori karya)
+const { active = '' } = Astro.props;
+const links = [
+  { label: 'Home', href: '/#home' },
+  { label: 'Tentang', href: '/#tentang' },
+  { label: 'Perjalanan', href: '/#perjalanan' },
+  { label: 'Karya', href: '/#karya' },
+  { label: 'Kontak', href: '/#kontak' },
+];
+---
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/#home" class="logo">{profile.short}<b>.</b></a>
+    <nav class="nav-links glass" aria-label="Menu utama">
+      <!-- Maskot kecil yang ikut pindah ke menu aktif, matanya mengikuti kursor -->
+      <div class="mascot" id="mascot" aria-hidden="true">
+        <svg viewBox="0 0 60 52">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color: var(--s)"></stop>
+              <stop offset="1" style="stop-color: var(--p)"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M30 2C46 2 56 13 56 28c0 13-4 20-9 20-3 0-4-3-7-3s-4 3-10 3-7-3-10-3-4 3-7 3c-5 0-9-7-9-20C4 13 14 2 30 2z" fill="url(#mg)"></path>
+          <g class="eyes">
+            <ellipse cx="21" cy="25" rx="6" ry="7" fill="#fff"></ellipse>
+            <ellipse cx="39" cy="25" rx="6" ry="7" fill="#fff"></ellipse>
+            <circle class="pupil" cx="21" cy="26" r="3" fill="#1b0f2b"></circle>
+            <circle class="pupil" cx="39" cy="26" r="3" fill="#1b0f2b"></circle>
+          </g>
+          <ellipse cx="13" cy="35" rx="4" ry="2.4" fill="#fff" opacity=".35"></ellipse>
+          <ellipse cx="47" cy="35" rx="4" ry="2.4" fill="#fff" opacity=".35"></ellipse>
+        </svg>
+      </div>
+      {links.map((l) => (
+        <a href={l.href} class={l.label === active ? 'on' : ''}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="nav-right">
+      <button class="theme-btn glass" id="themeBtn" type="button" aria-label="Ganti tema" title="Tema: ikut sistem">
+        <svg id="icAuto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>
+        <svg id="icSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg id="icMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+      <a href="/#kontak" class="btn pri nav-cta">Work with me ↗</a>
+    </div>
+  </div>
+</header>

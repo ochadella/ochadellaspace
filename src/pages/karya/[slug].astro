@@ -1,0 +1,132 @@
+---
+// Halaman khusus tiap kategori: /karya/desain, /karya/video, /karya/uiux, /karya/website, /karya/foto
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Folders from '../../components/Folders.astro';
+import { categories, itemsOf, cld, profile, deckPage, deckPdf } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const idx = categories.findIndex((c) => c.slug === slug);
+const cat = categories[idx];
+const items = itemsOf(slug);
+const prev = categories[(idx - 1 + categories.length) % categories.length];
+const next = categories[(idx + 1) % categories.length];
+const filters = cat.kind === 'design' ? ['Semua', ...new Set(items.map((d) => d.cat))] : [];
+// Posisi awal polaroid (persen) di halaman Foto
+const spots = [[4, 4, -8], [22, 18, 5], [40, 2, -3], [58, 16, 7], [76, 3, -6], [8, 38, 6], [28, 44, -5], [48, 36, 4], [68, 42, -7], [84, 30, 5], [16, 68, -4], [56, 66, 6]];
+const year = new Date().getFullYear();
+---
+
+<Base>
+  <Nav active="Karya" />
+  <main class="catpage">
+    <section class="wrap cat-hero">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a class="back glass" href="/#folder">← Semua folder</a>
+        <span class="label">Karya / {cat.label}</span>
+      </nav>
+      <h1 class="disp cat-title">{cat.title}<span class="grad">.</span></h1>
+      <p class="cat-desc">{cat.desc}</p>
+      <span class="cat-count glass">{items.length} karya</span>
+    </section>
+
+    {(cat.kind === 'design' || cat.kind === 'gallery') && (
+      <section class="wrap">
+        {filters.length > 0 && (
+          <div class="filter" data-filter>
+            {filters.map((f) => (
+              <button type="button" data-f={f} class={f === 'Semua' ? 'on' : ''}>{f}</button>
+            ))}
+          </div>
+        )}
+        <div class="masonry">
+          {items.map((d) => (
+            <button class="mcard" type="button" data-cat={d.cat} data-orient={d.orient || ''} data-full={cld(d.file, 1400)} data-title={d.title} data-link={d.pdf ? deckPdf(d.pdf) : d.link || ''} data-base={d.pdf ? deckPage(d.pdf, '{n}', '{w}') : ''}>
+              <img src={cld(d.file, 600)} alt={d.title} loading="lazy" />
+              <span class="cap">{d.title}<small>{d.cat}</small></span>
+            </button>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {cat.kind === 'video' && (
+      <section class="wrap vgrid">
+        {items.map((v) => (
+          <a class="vcard" href={v.link} target="_blank" rel="noopener" data-tilt>
+            <img src={cld(v.file, 600)} alt={v.title} loading="lazy" />
+            <span class="play">▶</span>
+            <span class="cap">{v.title}<small>Tonton ↗</small></span>
+          </a>
+        ))}
+      </section>
+    )}
+
+    {cat.kind === 'project' && (
+      <section class="wrap pgrid">
+        {items.map((w) => (
+          <a class="pcard glass" href={w.link} target="_blank" rel="noopener" data-tilt>
+            <div class="browser"><i></i><i></i><i></i></div>
+            <div class="shot">
+              {w.file ? <img src={cld(w.file, 900)} alt={w.title} loading="lazy" /> : w.live ? <iframe src={w.live} title={w.title} loading="lazy" tabindex="-1"></iframe> : <span class="ph">{w.title}</span>}
+            </div>
+            <div class="body">
+              <h3>{w.title}</h3>
+              <p>{w.desc}</p>
+              <div class="chips">
+                {w.tags.map((t) => (
+                  <span>{t}</span>
+                ))}
+              </div>
+              <span class="go">{w.cta || 'Kunjungi website'} ↗</span>
+            </div>
+          </a>
+        ))}
+      </section>
+    )}
+
+    {cat.kind === 'photo' && (
+      <section class="wrap">
+        <div class="board board-lg" data-board>
+          {items.map((p, i) => (
+            <figure class="polaroid" style={`--x:${spots[i % spots.length][0]}%;--y:${spots[i % spots.length][1]}%;--r:${spots[i % spots.length][2]}deg;z-index:${i + 1}`}>
+              <img src={cld(p.file, 500)} alt={p.title} loading="lazy" draggable="false" />
+              <figcaption class="serif">{p.title.replace(' Photography', '')}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="hint">Geser-geser fotonya</p>
+      </section>
+    )}
+
+    <section class="wrap cat-nav">
+      <a class="cat-jump glass" href={`/karya/${prev.slug}`} data-tilt>
+        <span class="label">← Sebelumnya</span>
+        <b class="disp">{prev.label}</b>
+      </a>
+      <a class="cat-jump glass next" href={`/karya/${next.slug}`} data-tilt>
+        <span class="label">Berikutnya →</span>
+        <b class="disp">{next.label}</b>
+      </a>
+    </section>
+
+    <Folders current={slug} title={false} />
+
+    <footer class="wrap foot">
+      <span>© {year} {profile.name}</span>
+      <a href="/#kontak">Ajak kerja sama ↗</a>
+    </footer>
+  </main>
+
+  <dialog class="lightbox" id="lightbox">
+    <img id="lbImg" alt="" />
+    <div class="lb-bar">
+      <div><b id="lbTitle"></b> <a id="lbLink" href="#" target="_blank" rel="noopener" hidden>Instagram ↗</a></div>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Tutup">✕</button>
+    </div>
+  </dialog>
+</Base>

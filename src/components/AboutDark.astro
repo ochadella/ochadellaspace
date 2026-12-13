@@ -1,0 +1,28 @@
+---
+// Tampilan "Tentang aku" untuk MODE GELAP: efek bayangan berlapis (echo).
+import Burst from './Burst.astro';
+import { profile } from '../data/site.js';
+const first = profile.name.split(' ')[0];
+const last = profile.name.split(' ').slice(1).join(' ');
+---
+
+<section class="about about-dark only-dark">
+  <div class="glowfloor"></div>
+  <div class="wrap about-inner">
+    <div class="label lbl">Tentang aku</div>
+    <div class="hi-l disp" data-reveal>Hi,<br />I'm</div>
+    <div class="hi-r disp grad" data-reveal style="--d: 0.15s">{first}<br /><span class="serif">{last}.</span></div>
+    <div class="echo-box" aria-hidden="true">
+      <img class="echo e1" src={profile.photo} alt="" loading="lazy" />
+      <img class="echo e2" src={profile.photo} alt="" loading="lazy" />
+      <img class="echo e3" src={profile.photo} alt="" loading="lazy" />
+      <img class="echo e4" src={profile.photo} alt="" loading="lazy" />
+    </div>
+    <Burst />
+    <p class="dark-text" data-reveal>{profile.about}</p>
+    <div class="dark-cta">
+      <a href="#kontak" class="btn pri">Hubungi aku ↗</a>
+      <a href={profile.cv} target="_blank" rel="noopener" class="btn sec">Download CV</a>
+    </div>
+  </div>
+</section>

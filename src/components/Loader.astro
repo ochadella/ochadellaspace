@@ -1,0 +1,29 @@
+---
+import { profile } from '../data/site.js';
+const first = profile.name.split(' ')[0].toUpperCase();
+const last = profile.name.split(' ').slice(1).join(' ').toUpperCase();
+---
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="half l"></div>
+  <div class="half r"></div>
+  <div class="beam"></div>
+  <div class="ld-inner">
+    <svg viewBox="0 0 1200 420" role="img" aria-label={profile.name}>
+      <defs>
+        <linearGradient id="ldGrad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" style="stop-color: var(--s)"></stop>
+          <stop offset="0.5" style="stop-color: var(--p)"></stop>
+          <stop offset="1" style="stop-color: var(--t)"></stop>
+        </linearGradient>
+      </defs>
+      <text class="ld-name" x="600" y="270" text-anchor="middle">{first}</text>
+      <text class="ld-sub" x="617" y="395" text-anchor="middle">{last}</text>
+    </svg>
+    <div class="ld-meta">
+      <span class="label">Portfolio · 2026</span>
+      <span class="ld-count"><span id="ldCount">0</span><span class="grad">%</span></span>
+    </div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+  </div>
+</div>
